@@ -5,90 +5,189 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Биржан — учусь программировать</title>
     <style>
-        body {
-            margin: 0;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: "Segoe UI", Arial, sans-serif;
-            background: linear-gradient(135deg, #e0f2fe 0%, #ede9fe 100%);
-            color: #1e293b;
-        }
-        .card {
-            max-width: 640px;
-            margin: 24px;
-            padding: 40px;
-            background: #ffffff;
-            border-radius: 16px;
-            box-shadow: 0 10px 30px rgba(30, 41, 59, 0.12);
-        }
-        h1 {
-            margin-top: 0;
-            font-size: 2rem;
-            color: #4338ca;
-        }
-        p {
-            font-size: 1.125rem;
-            line-height: 1.6;
-        }
-        button {
-            padding: 12px 24px;
-            font-size: 1rem;
-            color: #ffffff;
-            background: #4338ca;
-            border: none;
-            border-radius: 10px;
-            cursor: pointer;
-        }
-        button:hover {
-            background: #3730a3;
-        }
-        #greeting {
-            font-weight: 600;
-            color: #4338ca;
-        }
-        h2 {
-            font-size: 1.375rem;
-        }
-        li {
-            margin-bottom: 8px;
-            font-size: 1.125rem;
-            line-height: 1.6;
+        :root {
+            color-scheme: light dark;
+            --bg: #f3f4fb;
+            --surface: #ffffff;
+            --text: #1d1b3a;
+            --muted: #55536f;
+            --line: #d5d5ea;
+            --accent: #4338ca;
+            --accent-hover: #3730a3;
+            --on-accent: #ffffff;
+            --goal: #b9480f;
+            --hero: #e2e2fa;
         }
         /* Тёмная тема: включается сама, если она выбрана в системе */
         @media (prefers-color-scheme: dark) {
-            body {
-                background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
-                color: #e2e8f0;
+            :root {
+                --bg: #12112a;
+                --surface: #1c1a3b;
+                --text: #ecebfa;
+                --muted: #b7b5d3;
+                --line: #3b3866;
+                --accent: #a5b4fc;
+                --accent-hover: #c7d2fe;
+                --on-accent: #17153a;
+                --goal: #fda86b;
+                --hero: #24214f;
             }
-            .card {
-                background: #1e293b;
-                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+            font-size: 1.125rem;
+            line-height: 1.6;
+            background: var(--bg);
+            color: var(--text);
+        }
+        main {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: clamp(16px, 4vw, 48px);
+        }
+        .hero {
+            padding: clamp(28px, 6vw, 72px);
+            background: var(--hero);
+            border-radius: 28px;
+        }
+        h1 {
+            max-width: 18ch;
+            margin: 0 0 24px;
+            font-size: clamp(2rem, 6.4vw, 3.75rem);
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.025em;
+            text-wrap: balance;
+        }
+        .hero p {
+            max-width: 58ch;
+            margin: 0 0 32px;
+            color: var(--muted);
+        }
+        button {
+            min-height: 52px;
+            padding: 12px 28px;
+            font: inherit;
+            font-weight: 600;
+            color: var(--on-accent);
+            background: var(--accent);
+            border: none;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background: var(--accent-hover);
+        }
+        button:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 3px;
+        }
+        /* Место под приветствие есть заранее, чтобы страница не прыгала */
+        .hero #greeting {
+            min-height: 1.6em;
+            margin: 16px 0 0;
+            font-weight: 600;
+            color: var(--accent);
+        }
+        .columns {
+            display: grid;
+            gap: clamp(16px, 3vw, 24px);
+            margin-top: clamp(16px, 3vw, 24px);
+        }
+        /* На широком экране разделы стоят рядом, на телефоне — друг под другом */
+        @media (min-width: 760px) {
+            .columns {
+                grid-template-columns: 1fr 1fr;
             }
-            h1,
-            #greeting {
-                color: #a5b4fc;
-            }
+        }
+        .panel {
+            padding: clamp(24px, 4vw, 40px);
+            background: var(--surface);
+            border-radius: 28px;
+        }
+        h2 {
+            margin: 0 0 24px;
+            font-size: 1.5rem;
+            line-height: 1.25;
+            letter-spacing: -0.01em;
+        }
+        /* Пункты нанизаны на линию, как коммиты в истории Git */
+        .steps {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+        .steps li {
+            position: relative;
+            padding: 0 0 24px 40px;
+        }
+        .steps li:last-child {
+            padding-bottom: 0;
+        }
+        .steps li::before {
+            content: "";
+            position: absolute;
+            z-index: 1;
+            top: 0.35em;
+            left: 0;
+            width: 18px;
+            height: 18px;
+            box-sizing: border-box;
+            border: 4px solid var(--accent);
+            border-radius: 50%;
+            background: var(--accent);
+        }
+        .steps li:not(:last-child)::after {
+            content: "";
+            position: absolute;
+            top: 0.8em;
+            bottom: -0.8em;
+            left: 8px;
+            width: 2px;
+            background: var(--line);
+        }
+        /* Цели ещё впереди, поэтому кружки пустые */
+        .goals li::before {
+            border-color: var(--goal);
+            background: var(--surface);
         }
     </style>
 </head>
 <body>
-    <main class="card">
-        <h1>Меня зовут Биржан, я хочу изучить вайб-кодинг</h1>
-        <p>
-            Я учусь программировать вместе с ИИ-агентами. Эту страницу я сделал сам
-            с помощью агента, выложил на GitHub и научился публиковать изменения
-            через git. Каждое обновление здесь — ещё один шаг в моём обучении.
-        </p>
-        <h2>Чему я уже научился</h2>
-        <ul>
-            <li>Делать веб-страницу вместе с ИИ-агентом</li>
-            <li>Сохранять изменения в Git</li>
-            <li>Выкладывать страницу на GitHub</li>
-        </ul>
-        <button id="hello-button">Нажми меня</button>
-        <p id="greeting"></p>
+    <main>
+        <section class="hero">
+            <h1>Меня зовут Биржан, я хочу изучить вайб-кодинг</h1>
+            <p>
+                Я учусь программировать вместе с ИИ-агентами. Эту страницу я сделал сам
+                с помощью агента, выложил на GitHub и научился публиковать изменения
+                через git. Каждое обновление здесь — ещё один шаг в моём обучении.
+            </p>
+            <button id="hello-button" type="button">Нажми меня</button>
+            <p id="greeting" role="status"></p>
+        </section>
+        <div class="columns">
+            <section class="panel">
+                <h2>Чему я уже научился</h2>
+                <ul class="steps">
+                    <li>Делать веб-страницу вместе с ИИ-агентом</li>
+                    <li>Сохранять изменения в Git</li>
+                    <li>Выкладывать страницу на GitHub</li>
+                </ul>
+            </section>
+            <section class="panel">
+                <h2>Мои цели</h2>
+                <ul class="steps goals">
+                    <li>Создать своего ИИ-агента</li>
+                    <li>Научиться вайбкодингу</li>
+                    <li>Сделать полезный сайт</li>
+                </ul>
+            </section>
+        </div>
     </main>
     <script>
         const button = document.getElementById("hello-button");
